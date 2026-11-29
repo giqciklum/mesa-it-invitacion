@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qn85AuFPzEau94SHdgl7uwZI3gQ2/t2xSfTmPF0/1LM=' blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5HvIUjw/CVcB/DVdESSw/UdS9VFcbom+5vIE9bUW5eA=' blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self' https://probable-computing-machine-7vx7vwg5494g2jj9-8080.app.github.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,15 +75,7 @@
     document.querySelector('link[rel=icon]').href = app.icon
     document.querySelector('#portada-estilo').textContent = app.css
     document.body.replaceChildren(...html.body.children)
-    if (app.serviceUrl) {
-      const link = document.createElement('a')
-      link.href = app.serviceUrl
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
-      link.className = 'text-btn'
-      link.textContent = 'Abrir versión con servidor'
-      document.querySelector('footer > div')?.append(link)
-    }
+    globalThis.mesaConexion = Object.freeze(app.connection || { offline: true })
     const script = document.createElement('script')
     const source = URL.createObjectURL(
       new Blob([app.js], { type: 'text/javascript' }),
